@@ -32,6 +32,8 @@
     ]
   }
   </script>
+  <script>(function(){var m;try{m=localStorage.getItem('ct-theme')}catch(e){}if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css">
   <style>
     :root { --bg:#0b1220; --card:#121c30; --border:rgba(148,163,184,0.2); --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; }
     * { box-sizing:border-box; }
@@ -45,7 +47,9 @@
     th { color:#a7f3d0; }
     .cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:12px; background:var(--accent); color:#03211a; font-weight:700; text-decoration:none; margin-top:14px; }
     .muted { color:var(--muted); font-size:0.9rem; }
-  .tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}table{width:100%;min-width:0}</style>
+  .tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}table{width:100%;min-width:0}
+body{background:var(--ct-bg)!important;color:var(--ct-fg)!important;font-family:var(--ct-font)!important}main,article,.card,.box{background:var(--ct-surface)!important;color:var(--ct-fg)!important;border-color:var(--ct-border)!important}h1,h2,h3{color:var(--ct-fg)!important}p,li,td{color:var(--ct-fg-body)!important}th{background:var(--ct-surface-2)!important;color:var(--ct-fg)!important;border-color:var(--ct-border)!important}td{border-color:var(--ct-border)!important}a.cta,.btn{background:var(--ct-accent)!important;color:var(--ct-on-accent)!important}
+  </style>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Quanto gasta um chuveiro elétrico por banho e por mês? Tabela kWh e R$">
   <meta property="og:description" content="Calcule quanto custa um banho de 10 ou 15 minutos no modo verão ou inverno (5500W a 7500W) e veja como economizar na conta de luz.">

@@ -1,41 +1,29 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Calculadora de Consumo de Energia (kWh e R$) — Quanto Gasta Cada Aparelho?</title>
-  <meta name="description" content="Calcule grátis quanto gasta cada aparelho na conta de luz em kWh e reais por dia, mês e ano. Compare ar-condicionado, chuveiro elétrico, geladeira, air fryer e ventilador.">
-  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calculadora de Consumo de Energia Elétrica (kWh e R$) — Grátis 2026</title>
+  <meta name="description" content="Calcule quanto cada eletrodoméstico gasta na conta de luz em kWh e reais por dia, mês e ano com bandeira tarifária ANEEL. Ar-condicionado, chuveiro, geladeira e mais.">
   <link rel="canonical" href="https://energia.191-252-92-53.sslip.io/">
-  <meta name="theme-color" content="#0b1220">
-
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Calculadora de Consumo de Energia (kWh e R$) — Grátis">
-  <meta property="og:description" content="Descubra em segundos quanto cada eletrodoméstico consome em kWh e R$ na sua conta de luz e compare vários aparelhos.">
+  <meta property="og:title" content="Calculadora de Consumo de Energia Elétrica (kWh e R$) — Grátis">
+  <meta property="og:description" content="Descubra em segundos quanto cada aparelho pesa na sua conta de luz com bandeiras ANEEL e comparador da casa.">
   <meta property="og:url" content="https://energia.191-252-92-53.sslip.io/">
-
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Calculadora de Consumo de Energia (kWh e R$)">
-  <meta name="twitter:description" content="Calcule grátis quanto gasta ar-condicionado, chuveiro, geladeira, ventilador e outros aparelhos na conta de luz.">
-
+  <meta name="theme-color" content="#F5F6F8">
+  <script>(function(){var m;try{m=localStorage.getItem('ct-theme')}catch(e){}if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.ctTheme=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.content=m==='dark'?'#1E1F22':'#F5F6F8'})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Calculadora de Consumo de Energia Doméstica",
+    "name": "Calculadora de Consumo de Energia Elétrica",
     "url": "https://energia.191-252-92-53.sslip.io/",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
+    "operatingSystem": "All",
     "inLanguage": "pt-BR",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
-    "featureList": [
-      "Cálculo de consumo elétrico em kWh por dia, mês e ano",
-      "Estimativa em reais com tarifa editável e bandeira tarifária",
-      "Presets de 18 eletrodomésticos comuns no Brasil",
-      "Comparador de múltiplos aparelhos com percentual da conta",
-      "Link compartilhável do cálculo"
-    ]
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
   }
   </script>
   <script type="application/ld+json">
@@ -45,603 +33,385 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Como calcular o consumo de energia de um aparelho em kWh?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Multiplique a potência do aparelho em Watts (W) pelas horas de uso por dia e pelos dias de uso no mês, depois divida por 1.000. Exemplo: um aparelho de 1.000 W usado 2 horas por dia durante 30 dias consome 60 kWh por mês."
-        }
+        "name": "Como calcular o consumo em kWh de um aparelho?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Multiplique a potência em Watts (W) pelas horas de uso por dia e pelos dias no mês, depois divida por 1.000. Multiplique o resultado pela tarifa de energia (R$/kWh)." }
       },
       {
         "@type": "Question",
-        "name": "Onde encontro o valor da tarifa em R$/kWh?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Na sua conta de luz, procure por Tarifa de Energia (TE) somada à Tarifa de Uso do Sistema de Distribuição (TUSD) com impostos, ou divida o valor total de energia consumida pelos kWh faturados no mês."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "O cálculo mostra o valor exato da fatura de energia?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Não. O resultado é uma estimativa transparente baseada na potência, tempo de uso e tarifa informada. A fatura real pode incluir ICMS, PIS/COFINS, taxa de iluminação pública e variações do compressor de aparelhos como geladeira e ar-condicionado inverter."
-        }
+        "name": "Qual o valor médio do kWh no Brasil em 2026?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A tarifa residencial média fica em torno de R$ 0,85 a R$ 1,05 por kWh com impostos, variando por estado e bandeira tarifária ANEEL." }
       }
     ]
   }
   </script>
-
   <style>
-    :root {
-      --bg: #0b1220;
-      --card: #121c30;
-      --card-soft: #182540;
-      --border: rgba(148, 163, 184, 0.2);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-strong: #059669;
-      --amber: #f59e0b;
-      --danger: #ef4444;
-    }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #13213c 0%, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100dvh;
-      line-height: 1.5;
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--ct-bg); color: var(--ct-fg);
+      font-family: var(--ct-font); line-height: 1.5;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: max(20px, env(safe-area-inset-top)) 16px max(48px, env(safe-area-inset-bottom));
+    a { color: var(--ct-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Compact Cetrel Header (<= 56px) */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--ct-surface);
+      border-bottom: 1px solid var(--ct-border);
+      padding: 6px 12px;
     }
-    header { margin-bottom: 20px; }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 44px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.55rem, 4.5vw, 2.25rem);
-      line-height: 1.15;
+    .brand h1 {
+      font-family: var(--ct-font-serif); font-size: 1.12rem; margin: 0;
+      color: var(--ct-fg); white-space: nowrap;
     }
-    .subtitle { margin: 0; color: var(--muted); font-size: 0.98rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-      align-items: start;
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+
+    button {
+      min-height: 44px; padding: 0 14px;
+      border-radius: var(--ct-radius-icon);
+      border: 1px solid var(--ct-border);
+      background: var(--ct-surface); color: var(--ct-fg);
+      font-family: var(--ct-font); font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background var(--ct-motion);
     }
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: 1fr; }
+    @media (hover: hover) and (pointer: fine) {
+      button:hover { background: var(--ct-overlay-hover); }
+      .btn-primary:hover { filter: brightness(1.06); background: var(--ct-accent); }
     }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: none; box-shadow: var(--ct-focus); border-color: var(--ct-accent);
+    }
+    .btn-primary { background: var(--ct-accent); border-color: var(--ct-accent); color: var(--ct-on-accent); }
+    .btn-soft { background: var(--ct-accent-soft); border-color: var(--ct-accent-border); color: var(--ct-accent-ink); }
+    .btn-danger { background: var(--ct-danger-bg); border-color: var(--ct-danger-border); color: var(--ct-danger-fg); }
+    .btn-icon { width: 44px; padding: 0; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 12px 12px 28px; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 820px) { .layout { grid-template-columns: 1.1fr 0.9fr; align-items: start; } }
+
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-    }
-    .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .preset-btn {
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .preset-btn:hover, .preset-btn.active {
-      border-color: var(--accent);
-      background: rgba(16, 185, 129, 0.18);
-      color: #a7f3d0;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 520px) {
-      .form-grid { grid-template-columns: 1fr; }
-    }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field--full { grid-column: 1 / -1; }
-    label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
-    input, select {
-      min-height: 44px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0c1425;
-      color: var(--text);
-      font-size: 16px;
-      width: 100%;
-    }
-    input:focus, select:focus {
-      outline: 2px solid var(--accent);
-      border-color: var(--accent);
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .btn {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      flex: 1 1 160px;
-    }
-    .btn--primary { background: var(--accent); color: #03211a; }
-    .btn--primary:hover { background: var(--accent-strong); color: #ecfdf5; }
-    .btn--ghost {
-      background: var(--card-soft);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn--ghost:hover { border-color: var(--accent); }
-    .kpi-hero {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.12));
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 14px;
+      background: var(--ct-surface);
+      border: 1px solid var(--ct-border);
+      border-radius: var(--ct-radius);
       padding: 16px;
-      margin-bottom: 12px;
     }
-    .kpi-label { font-size: 0.82rem; color: #a7f3d0; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
-    .kpi-value { font-size: 2rem; font-weight: 800; margin: 4px 0; }
-    .kpi-sub { font-size: 0.92rem; color: var(--text); }
-    .kpi-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+    .card h2 { margin: 0 0 12px; font-family: var(--ct-font-display); font-size: 1.02rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 0.82rem; color: var(--ct-fg-muted); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%; min-height: 44px; padding: 9px 12px;
+      border-radius: var(--ct-radius-icon);
+      border: 1px solid var(--ct-border-strong);
+      background: var(--ct-surface-2); color: var(--ct-fg);
+      font-size: 16px; font-family: var(--ct-font);
     }
-    .kpi-mini {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+
+    /* Highlighted Result Strip inside the fold */
+    .result-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin: 12px 0;
     }
-    .kpi-mini span { display: block; font-size: 0.8rem; color: var(--muted); }
-    .kpi-mini strong { font-size: 1.15rem; }
-    .notice {
-      font-size: 0.82rem;
-      color: var(--muted);
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .kpi {
+      background: var(--ct-surface-2); border: 1px solid var(--ct-border);
+      border-radius: 10px; padding: 10px 8px; text-align: center;
     }
-    .house-section { margin-top: 18px; }
-    .house-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .house-item {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .house-item__top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .house-item__meta { font-size: 0.84rem; color: var(--muted); }
-    .bar-track {
-      height: 8px;
-      background: rgba(148, 163, 184, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-    .btn-remove {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 10px;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      background: rgba(239, 68, 68, 0.12);
-      color: #fca5a5;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .kpi.main { background: var(--ct-accent-soft); border-color: var(--ct-accent-border); }
+    .kpi-label { font-size: 0.76rem; color: var(--ct-fg-muted); font-weight: 600; }
+    .kpi-val { font-family: var(--ct-font-display); font-size: 1.08rem; font-weight: 800; color: var(--ct-fg); margin-top: 2px; }
+    .kpi.main .kpi-val { color: var(--ct-accent-ink); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-row .btn-primary { flex: 1; }
+
+    /* House comparator list */
     .house-total {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--ct-sun-soft); border: 1px solid var(--ct-sun-border);
+      color: var(--ct-sun-ink); margin-bottom: 12px;
     }
-    .faq { margin-top: 24px; }
-    .faq details {
-      border-bottom: 1px solid var(--border);
-      padding: 12px 0;
+    .house-total strong { font-family: var(--ct-font-display); font-size: 1.18rem; }
+    .house-item {
+      border-bottom: 1px solid var(--ct-border-soft); padding: 10px 0;
     }
-    .faq summary {
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      font-weight: 600;
-      cursor: pointer;
+    .house-item:last-child { border-bottom: 0; }
+    .house-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .house-name { font-weight: 600; font-size: 0.92rem; }
+    .house-meta { font-size: 0.8rem; color: var(--ct-fg-muted); }
+    .bar-bg { height: 6px; background: var(--ct-track); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--ct-accent); }
+
+    /* Guides section */
+    .guides { margin-top: 16px; }
+    .guides h2 { font-family: var(--ct-font-display); font-size: 1.02rem; margin: 0 0 10px; }
+    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+    .guide-link {
+      display: flex; align-items: center; min-height: 44px;
+      padding: 12px 14px; border-radius: var(--ct-radius);
+      background: var(--ct-surface); border: 1px solid var(--ct-border);
+      font-weight: 600; font-size: 0.92rem; color: var(--ct-fg);
     }
-    .faq p { margin: 6px 0 4px; color: var(--muted); font-size: 0.94rem; }
+    @media (hover: hover) and (pointer: fine) {
+      .guide-link:hover { border-color: var(--ct-accent); text-decoration: none; }
+    }
+
     footer {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      margin-top: 24px; border-top: 1px solid var(--ct-border);
+      padding: 16px 12px 24px; text-align: center;
+      color: var(--ct-fg-muted); font-size: 0.86rem;
     }
-    footer a { color: #6ee7b7; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
-    .guides { margin-top: 18px; }
-    .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
-    .guide-link { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 12px 14px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
-    .guide-link:hover { border-color: var(--accent); }
-    .guide-link span { font-size: 0.84rem; color: var(--muted); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+    .footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #065f46;
-      color: #ecfdf5;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--ct-toast-bg); color: var(--ct-toast-fg);
+      padding: 10px 16px; border-radius: var(--ct-radius-icon);
+      font-size: 0.88rem; font-weight: 600; box-shadow: var(--ct-shadow-float);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <span class="badge">Grátis · Sem cadastro · Resultado na hora</span>
-      <h1>Calculadora de Consumo de Energia (kWh e R$)</h1>
-      <p class="subtitle">Descubra quanto cada aparelho gasta por dia, mês e ano na sua conta de luz e compare os maiores vilões da casa.</p>
-    </header>
-
-    <section class="grid" aria-label="Calculadora de consumo">
-      <div class="card">
-        <h2>1. Escolha um aparelho ou digite a potência</h2>
-        <div class="presets" id="presets" role="group" aria-label="Aparelhos populares"></div>
-
-        <div class="form-grid">
-          <div class="field field--full">
-            <label for="nome">Nome do aparelho</label>
-            <input id="nome" type="text" value="Ar-condicionado Split 9.000 BTU" maxlength="60">
-          </div>
-          <div class="field">
-            <label for="watts">Potência (Watts - W)</label>
-            <input id="watts" type="number" min="1" max="50000" step="1" value="850" inputmode="decimal">
-          </div>
-          <div class="field">
-            <label for="horas">Uso por dia (horas)</label>
-            <input id="horas" type="number" min="0.05" max="24" step="0.1" value="8" inputmode="decimal">
-          </div>
-          <div class="field">
-            <label for="dias">Dias por mês</label>
-            <input id="dias" type="number" min="1" max="31" step="1" value="30" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="tarifa">Tarifa (R$ por kWh)</label>
-            <input id="tarifa" type="number" min="0.05" max="10" step="0.01" value="0.85" inputmode="decimal">
-          </div>
-          <div class="field field--full">
-            <label for="bandeira">Bandeira tarifária (adicional por kWh)</label>
-            <select id="bandeira">
-              <option value="0">Verde — sem acréscimo (R$ 0,00/kWh)</option>
-              <option value="0.01885">Amarela — +R$ 0,01885/kWh</option>
-              <option value="0.04463">Vermelha Patamar 1 — +R$ 0,04463/kWh</option>
-              <option value="0.07877">Vermelha Patamar 2 — +R$ 0,07877/kWh</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="button" class="btn btn--primary" id="btnAdd">+ Adicionar à lista da casa</button>
-          <button type="button" class="btn btn--ghost" id="btnShare">Copiar link do cálculo</button>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><h1>Calculadora de Energia</h1></div>
+      <div class="top-actions">
+        <button type="button" class="btn-soft" id="btnShare">Compartilhar</button>
+        <button type="button" class="btn-icon" id="btnTheme" aria-label="Alternar tema claro ou escuro">◐</button>
       </div>
+    </div>
+  </header>
 
-      <div class="card" aria-live="polite">
-        <h2>2. Estimativa de consumo</h2>
-        <div class="kpi-hero">
-          <div class="kpi-label">Custo estimado por mês</div>
-          <div class="kpi-value" id="resMesReais">R$ 0,00</div>
-          <div class="kpi-sub"><strong id="resMesKwh">0,0 kWh</strong> / mês (<span id="resNome">Aparelho</span>)</div>
+  <main class="container">
+    <div class="layout">
+      <!-- Main Calculator (visible immediately above the fold) -->
+      <section class="card">
+        <h2>Simular aparelho</h2>
+        <div class="field">
+          <label for="presetSel">Escolher aparelho pronto (16 modelos)</label>
+          <select id="presetSel"></select>
         </div>
-
-        <div class="kpi-row">
-          <div class="kpi-mini">
-            <span>Por dia</span>
-            <strong id="resDiaReais">R$ 0,00</strong>
-            <span id="resDiaKwh">0,00 kWh</span>
+        <div class="grid-2">
+          <div class="field">
+            <label for="fWatts">Potência (Watts)</label>
+            <input id="fWatts" type="number" min="1" step="1" value="1100">
           </div>
-          <div class="kpi-mini">
-            <span>Por ano (12 meses)</span>
-            <strong id="resAnoReais">R$ 0,00</strong>
-            <span id="resAnoKwh">0,0 kWh</span>
+          <div class="field">
+            <label for="fHours">Horas por dia</label>
+            <input id="fHours" type="number" min="0.1" max="24" step="0.1" value="8">
+          </div>
+          <div class="field">
+            <label for="fDays">Dias por mês</label>
+            <input id="fDays" type="number" min="1" max="31" step="1" value="30">
+          </div>
+          <div class="field">
+            <label for="fTariff">Tarifa (R$/kWh)</label>
+            <input id="fTariff" type="number" min="0.1" step="0.01" value="0.92">
           </div>
         </div>
-
-        <div class="notice">
-          <strong>Estimativa transparente:</strong> o valor real da fatura varia conforme concessionária, impostos (ICMS, PIS/COFINS), taxa de iluminação pública e ciclos de compressor (geladeira e ar-condicionado inverter).
+        <div class="field">
+          <label for="fFlag">Bandeira tarifária ANEEL</label>
+          <select id="fFlag">
+            <option value="0">Verde (sem acréscimo)</option>
+            <option value="0.01885">Amarela (+R$ 1,88 / 100 kWh)</option>
+            <option value="0.04463">Vermelha 1 (+R$ 4,46 / 100 kWh)</option>
+            <option value="0.07877">Vermelha 2 (+R$ 7,88 / 100 kWh)</option>
+          </select>
         </div>
-      </div>
-    </section>
 
-    <section class="card house-section" aria-label="Comparador de aparelhos da casa">
-      <h2>3. Comparador da Casa (some vários aparelhos)</h2>
-      <p class="subtitle" id="houseEmpty">Adicione aparelhos acima para somar o consumo mensal e descobrir qual item pesa mais na conta.</p>
-      <div class="house-list" id="houseList"></div>
-      <div class="house-total" id="houseTotal" hidden>
-        <div>
-          <strong>Total estimado da lista:</strong>
-          <span id="totalKwh">0,0 kWh/mês</span>
+        <div class="result-grid" aria-live="polite">
+          <div class="kpi main"><div class="kpi-label">Por mês</div><div class="kpi-val" id="resMonth">R$ 0,00</div></div>
+          <div class="kpi"><div class="kpi-label">Consumo</div><div class="kpi-val" id="resKwh">0 kWh</div></div>
+          <div class="kpi"><div class="kpi-label">Por ano</div><div class="kpi-val" id="resYear">R$ 0,00</div></div>
         </div>
-        <strong style="font-size:1.3rem;color:#6ee7b7" id="totalReais">R$ 0,00 / mês</strong>
-      </div>
-    </section>
 
-    <section class="card faq" aria-label="Perguntas frequentes">
-      <h2>Perguntas frequentes sobre cálculo de energia</h2>
-      <details>
-        <summary>Qual é a fórmula para calcular o consumo em kWh?</summary>
-        <p>Use <strong>kWh = (Potência em Watts × Horas por dia × Dias no mês) ÷ 1.000</strong>. Depois multiplique o total em kWh pelo valor da tarifa em R$/kWh da sua concessionária.</p>
-      </details>
-      <details>
-        <summary>Quanto gasta um ar-condicionado Split de 9.000 BTU ligado 8h por noite?</summary>
-        <p>Um Split convencional (~850 W médios) ligado 8 horas por dia durante 30 dias consome cerca de 204 kWh/mês (aprox. R$ 173 a R$ 0,85/kWh). Modelos Inverter podem consumir 30% a 50% menos após estabilizar a temperatura.</p>
-      </details>
-      <details>
-        <summary>Quanto gasta um chuveiro elétrico de 5.500 W?</summary>
-        <p>Um banho de 15 minutos (0,25 h) por dia no modo inverno (5.500 W) consome cerca de 41,25 kWh por mês por pessoa (~R$ 35/mês a R$ 0,85/kWh). Reduzir 5 minutos no banho já corta um terço desse gasto.</p>
-      </details>
-      <details>
-        <summary>Quanto gasta um ventilador ligado a noite toda?</summary>
-        <p>Um ventilador de 60 W ligado 8 horas por noite durante 30 dias consome apenas 14,4 kWh/mês (~R$ 12,24 a R$ 0,85/kWh) — bem menos que um ar-condicionado.</p>
-      </details>
-    </section>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="btnAddHouse">+ Adicionar à lista da casa</button>
+        </div>
+      </section>
 
-    <section class="card guides" aria-label="Guias rápidos de consumo por aparelho">
+      <!-- House Comparator -->
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">Comparador da casa</h2>
+          <button type="button" class="btn-danger" id="btnClearHouse" style="min-height:44px">Limpar</button>
+        </div>
+        <div class="house-total">
+          <span>Total estimado / mês</span>
+          <strong id="houseTotalVal">R$ 0,00</strong>
+        </div>
+        <div id="houseList">
+          <div style="font-size:0.9rem;color:var(--ct-fg-muted)">Adicione aparelhos para comparar qual pesa mais na conta de luz.</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="guides">
       <h2>Guias práticos de consumo por aparelho</h2>
-      <div class="guides-grid">
-        <a class="guide-link" href="/quanto-gasta-ar-condicionado.html">
-          <strong>Quanto gasta um ar-condicionado?</strong>
-          <span>Split 9.000, 12.000 BTU e Inverter por hora e por mês</span>
-        </a>
-        <a class="guide-link" href="/quanto-gasta-chuveiro-eletrico.html">
-          <strong>Quanto gasta um chuveiro elétrico?</strong>
-          <span>5.500 W vs 7.500 W por banho, semana e mês</span>
-        </a>
-        <a class="guide-link" href="/quanto-gasta-geladeira.html">
-          <strong>Quanto gasta uma geladeira?</strong>
-          <span>Frost Free vs Inverter ligadas 24h por dia</span>
-        </a>
+      <div class="guide-grid">
+        <a class="guide-link" href="/quanto-gasta-ar-condicionado.html">Quanto gasta um ar-condicionado por mês?</a>
+        <a class="guide-link" href="/quanto-gasta-chuveiro-eletrico.html">Quanto gasta um chuveiro elétrico por banho?</a>
+        <a class="guide-link" href="/quanto-gasta-geladeira.html">Quanto gasta uma geladeira ligada 24h?</a>
       </div>
     </section>
-
-    <footer>
-      <span>Calculadora de Consumo de Energia — Ferramenta gratuita da Equipe Magnética.</span>
-      <span>Precisa relaxar para dormir? Conheça o <a href="https://somdechuva.com/" target="_blank" rel="noopener">Som de Chuva</a>.</span>
-    </footer>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Link copiado!</div>
+  <footer>
+    <div>Cálculo estimativo baseado em potência nominal (W) e bandeiras ANEEL.</div>
+    <div class="footer-links">
+      <a href="https://curriculo.191-252-92-53.sslip.io/" target="_blank" rel="noopener">Criador de Currículo ATS</a>
+      <a href="https://somdechuva.com/" target="_blank" rel="noopener">Som de Chuva</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const PRESETS = [
-      { nome: "Ar-condicionado 9.000 BTU", watts: 850, horas: 8, dias: 30 },
-      { nome: "Ar-condicionado 12.000 BTU", watts: 1100, horas: 8, dias: 30 },
-      { nome: "Chuveiro elétrico 5.500W", watts: 5500, horas: 0.5, dias: 30 },
-      { nome: "Chuveiro elétrico 7.500W", watts: 7500, horas: 0.5, dias: 30 },
-      { nome: "Geladeira Frost Free", watts: 150, horas: 10, dias: 30 },
-      { nome: "Ventilador de mesa", watts: 60, horas: 8, dias: 30 },
-      { nome: "Air Fryer 1.500W", watts: 1500, horas: 0.5, dias: 20 },
-      { nome: "TV LED 55\"", watts: 120, horas: 5, dias: 30 },
-      { nome: "PC Gamer / Workstation", watts: 350, horas: 5, dias: 30 },
-      { nome: "Notebook + carregador", watts: 65, horas: 8, dias: 25 },
-      { nome: "Máquina de lavar", watts: 500, horas: 1, dias: 12 },
-      { nome: "Micro-ondas", watts: 1200, horas: 0.3, dias: 30 },
-      { nome: "Ferro de passar", watts: 1200, horas: 0.5, dias: 12 },
-      { nome: "Cooktop indução (1 boca)", watts: 1800, horas: 1, dias: 30 },
-      { nome: "Secador de cabelo", watts: 1800, horas: 0.25, dias: 20 },
-      { nome: "Cafeteira elétrica", watts: 800, horas: 0.3, dias: 30 }
+      { name: "Ar-condicionado Inverter 12.000 BTU", w: 850, h: 8, d: 30 },
+      { name: "Ar-condicionado Convencional 12.000 BTU", w: 1350, h: 8, d: 30 },
+      { name: "Chuveiro elétrico (5.500 W)", w: 5500, h: 0.5, d: 30 },
+      { name: "Chuveiro elétrico turbo (7.500 W)", w: 7500, h: 0.5, d: 30 },
+      { name: "Geladeira Frost Free (média ciclo)", w: 75, h: 24, d: 30 },
+      { name: "Air Fryer (1.500 W)", w: 1500, h: 0.5, d: 25 },
+      { name: "PC Gamer + Monitor (450 W)", w: 450, h: 5, d: 30 },
+      { name: "Notebook carregando (65 W)", w: 65, h: 8, d: 22 },
+      { name: "TV LED 55 polegadas (120 W)", w: 120, h: 5, d: 30 },
+      { name: "Ventilador de mesa (60 W)", w: 60, h: 8, d: 30 },
+      { name: "Micro-ondas (1.200 W)", w: 1200, h: 0.3, d: 30 },
+      { name: "Máquina de lavar roupas (500 W)", w: 500, h: 1.5, d: 12 },
+      { name: "Ferro de passar roupas (1.200 W)", w: 1200, h: 0.5, d: 8 },
+      { name: "Secador de cabelo (2.000 W)", w: 2000, h: 0.3, d: 20 },
+      { name: "Roteador Wi-Fi (12 W)", w: 12, h: 24, d: 30 },
+      { name: "Lâmpada LED 9 W", w: 9, h: 6, d: 30 }
     ];
 
-    const $ = (id) => document.getElementById(id);
-    const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const fmtNum = (v, d = 1) => v.toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
-    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    let house = [];
+    const sel = document.getElementById("presetSel");
+    PRESETS.forEach((p, i) => {
+      const opt = document.createElement("option");
+      opt.value = i; opt.textContent = `${p.name} (${p.w} W)`;
+      sel.appendChild(opt);
+    });
 
-    let houseItems = [];
-
-    function renderPresets() {
-      const box = $("presets");
-      PRESETS.forEach((p, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "preset-btn" + (idx === 0 ? " active" : "");
-        b.textContent = `${p.nome} (${p.watts}W)`;
-        b.addEventListener("click", () => {
-          document.querySelectorAll(".preset-btn").forEach((el) => el.classList.remove("active"));
-          b.classList.add("active");
-          $("nome").value = p.nome;
-          $("watts").value = p.watts;
-          $("horas").value = p.horas;
-          $("dias").value = p.dias;
-          recalc();
-        });
-        box.appendChild(b);
-      });
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2400);
     }
 
-    function readInputs() {
-      const nome = ($("nome").value || "Aparelho").trim();
-      const watts = Math.max(0, Number($("watts").value) || 0);
-      const horas = Math.max(0, Math.min(24, Number($("horas").value) || 0));
-      const dias = Math.max(0, Math.min(31, Number($("dias").value) || 0));
-      const tarifaBase = Math.max(0, Number($("tarifa").value) || 0);
-      const bandeira = Math.max(0, Number($("bandeira").value) || 0);
-      const tarifaTotal = tarifaBase + bandeira;
-      const kwhDia = (watts * horas) / 1000;
-      const kwhMes = kwhDia * dias;
-      const kwhAno = kwhMes * 12;
-      return {
-        nome, watts, horas, dias, tarifaBase, bandeira, tarifaTotal,
-        kwhDia, kwhMes, kwhAno,
-        reaisDia: kwhDia * tarifaTotal,
-        reaisMes: kwhMes * tarifaTotal,
-        reaisAno: kwhAno * tarifaTotal
-      };
-    }
-
-    function recalc() {
-      const r = readInputs();
-      $("resNome").textContent = r.nome;
-      $("resMesReais").textContent = fmtBRL(r.reaisMes);
-      $("resMesKwh").textContent = `${fmtNum(r.kwhMes, 1)} kWh`;
-      $("resDiaReais").textContent = fmtBRL(r.reaisDia);
-      $("resDiaKwh").textContent = `${fmtNum(r.kwhDia, 2)} kWh`;
-      $("resAnoReais").textContent = fmtBRL(r.reaisAno);
-      $("resAnoKwh").textContent = `${fmtNum(r.kwhAno, 0)} kWh`;
+    function calcCurrent() {
+      const w = Math.max(0, Number(document.getElementById("fWatts").value) || 0);
+      const h = Math.max(0, Number(document.getElementById("fHours").value) || 0);
+      const d = Math.max(0, Number(document.getElementById("fDays").value) || 0);
+      const tariff = Math.max(0, Number(document.getElementById("fTariff").value) || 0);
+      const flag = Number(document.getElementById("fFlag").value) || 0;
+      const kwh = (w * h * d) / 1000;
+      const month = kwh * (tariff + flag);
+      document.getElementById("resMonth").textContent = brl(month);
+      document.getElementById("resKwh").textContent = `${kwh.toFixed(1).replace(".", ",")} kWh`;
+      document.getElementById("resYear").textContent = brl(month * 12);
+      return { w, h, d, kwh, month };
     }
 
     function renderHouse() {
-      const list = $("houseList");
-      const empty = $("houseEmpty");
-      const totalBox = $("houseTotal");
-      list.innerHTML = "";
-      if (!houseItems.length) {
-        empty.hidden = false;
-        totalBox.hidden = true;
+      const box = document.getElementById("houseList");
+      const total = house.reduce((s, it) => s + it.month, 0);
+      document.getElementById("houseTotalVal").textContent = brl(total);
+      if (!house.length) {
+        box.innerHTML = `<div style="font-size:0.9rem;color:var(--ct-fg-muted)">Adicione aparelhos para comparar qual pesa mais na conta de luz.</div>`;
         return;
       }
-      empty.hidden = true;
-      totalBox.hidden = false;
-      const totalKwh = houseItems.reduce((s, x) => s + x.kwhMes, 0);
-      const totalReais = houseItems.reduce((s, x) => s + x.reaisMes, 0);
-
-      houseItems.forEach((item, idx) => {
-        const pct = totalKwh > 0 ? (item.kwhMes / totalKwh) * 100 : 0;
-        const div = document.createElement("div");
-        div.className = "house-item";
-        div.innerHTML = `
-          <div class="house-item__top">
-            <div>
-              <strong>${esc(item.nome)}</strong>
-              <div class="house-item__meta">${item.watts}W · ${item.horas}h/dia · ${item.dias}d/mês · ${fmtNum(item.kwhMes, 1)} kWh (${fmtNum(pct, 0)}%)</div>
+      box.innerHTML = house.map((it, idx) => {
+        const pct = total > 0 ? Math.round((it.month / total) * 100) : 0;
+        return `
+          <div class="house-item">
+            <div class="house-row">
+              <div>
+                <div class="house-name">${esc(it.name)}</div>
+                <div class="house-meta">${it.kwh.toFixed(1).replace(".", ",")} kWh/mês · ${pct}% da lista</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <strong>${brl(it.month)}</strong>
+                <button type="button" class="btn-icon" data-del="${idx}" aria-label="Remover ${esc(it.name)}">✕</button>
+              </div>
             </div>
-            <div style="display:flex;align-items:center;gap:10px">
-              <strong>${fmtBRL(item.reaisMes)}</strong>
-              <button type="button" class="btn-remove" aria-label="Remover ${esc(item.nome)}" data-idx="${idx}">×</button>
-            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
           </div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct).toFixed(1)}%"></div></div>
         `;
-        div.querySelector(".btn-remove").addEventListener("click", () => {
-          houseItems.splice(idx, 1);
-          renderHouse();
-        });
-        list.appendChild(div);
-      });
-
-      $("totalKwh").textContent = `${fmtNum(totalKwh, 1)} kWh/mês`;
-      $("totalReais").textContent = `${fmtBRL(totalReais)} / mês`;
+      }).join("");
     }
 
-    function loadFromQuery() {
-      const q = new URLSearchParams(location.search);
-      if (q.has("n")) $("nome").value = q.get("n").slice(0, 60);
-      if (q.has("w")) $("watts").value = q.get("w");
-      if (q.has("h")) $("horas").value = q.get("h");
-      if (q.has("d")) $("dias").value = q.get("d");
-      if (q.has("t")) $("tarifa").value = q.get("t");
-      if (q.has("b")) $("bandeira").value = q.get("b");
-    }
-
-    function showToast(msg) {
-      const t = $("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    ["nome", "watts", "horas", "dias", "tarifa", "bandeira"].forEach((id) => {
-      $(id).addEventListener("input", recalc);
-      $(id).addEventListener("change", recalc);
+    sel.addEventListener("change", () => {
+      const p = PRESETS[Number(sel.value)];
+      if (!p) return;
+      document.getElementById("fWatts").value = p.w;
+      document.getElementById("fHours").value = p.h;
+      document.getElementById("fDays").value = p.d;
+      calcCurrent();
     });
 
-    $("btnAdd").addEventListener("click", () => {
-      const r = readInputs();
-      if (r.kwhMes <= 0) return;
-      houseItems.push(r);
+    ["fWatts","fHours","fDays","fTariff","fFlag"].forEach(id => {
+      document.getElementById(id).addEventListener("input", calcCurrent);
+    });
+
+    document.getElementById("btnAddHouse").addEventListener("click", () => {
+      const cur = calcCurrent();
+      const p = PRESETS[Number(sel.value)];
+      house.push({ name: p ? p.name : `Aparelho (${cur.w} W)`, kwh: cur.kwh, month: cur.month });
       renderHouse();
-      showToast(`${r.nome} adicionado à lista!`);
+      showToast("Adicionado ao comparador da casa.");
     });
 
-    $("btnShare").addEventListener("click", async () => {
-      const r = readInputs();
-      const url = new URL(location.href);
-      url.search = new URLSearchParams({
-        n: r.nome, w: String(r.watts), h: String(r.horas),
-        d: String(r.dias), t: String(r.tarifaBase), b: String(r.bandeira)
-      }).toString();
-      try {
-        await navigator.clipboard.writeText(url.toString());
-        showToast("Link do cálculo copiado!");
-      } catch {
-        history.replaceState(null, "", url.toString());
-        showToast("URL atualizada na barra de endereço!");
-      }
+    document.getElementById("houseList").addEventListener("click", e => {
+      const i = e.target.dataset.del;
+      if (i !== undefined) { house.splice(Number(i), 1); renderHouse(); }
+    });
+    document.getElementById("btnClearHouse").addEventListener("click", () => { house = []; renderHouse(); });
+
+    document.getElementById("btnShare").addEventListener("click", async () => {
+      const u = new URL(location.href);
+      u.searchParams.set("w", document.getElementById("fWatts").value);
+      u.searchParams.set("h", document.getElementById("fHours").value);
+      u.searchParams.set("d", document.getElementById("fDays").value);
+      u.searchParams.set("t", document.getElementById("fTariff").value);
+      try { await navigator.clipboard.writeText(u.toString()); showToast("Link da simulação copiado!"); }
+      catch (e) { showToast("Copie o endereço da barra do navegador."); }
     });
 
-    renderPresets();
-    loadFromQuery();
-    recalc();
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      const next = document.documentElement.dataset.ctTheme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.ctTheme = next;
+      try { localStorage.setItem("ct-theme", next); } catch (e) {}
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = next === "dark" ? "#1E1F22" : "#F5F6F8";
+      showToast(next === "dark" ? "Tema escuro ativado." : "Tema claro ativado.");
+    });
+
+    // Load URL params if shared
+    const sp = new URLSearchParams(location.search);
+    if (sp.get("w")) document.getElementById("fWatts").value = sp.get("w");
+    if (sp.get("h")) document.getElementById("fHours").value = sp.get("h");
+    if (sp.get("d")) document.getElementById("fDays").value = sp.get("d");
+    if (sp.get("t")) document.getElementById("fTariff").value = sp.get("t");
+    else { sel.value = "0"; sel.dispatchEvent(new Event("change")); }
+    calcCurrent();
   </script>
 </body>
 </html>
