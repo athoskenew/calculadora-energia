@@ -117,19 +117,23 @@
       font-size: 16px; font-family: var(--ct-font);
     }
 
-    /* Highlighted Result Strip inside the fold */
+    /* Highlighted Result Strip inside the fold (monthly dominant) */
     .result-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
       margin: 12px 0;
     }
     .kpi {
       background: var(--ct-surface-2); border: 1px solid var(--ct-border);
-      border-radius: 10px; padding: 10px 8px; text-align: center;
+      border-radius: 10px; padding: 10px 12px; text-align: center;
     }
-    .kpi.main { background: var(--ct-accent-soft); border-color: var(--ct-accent-border); }
-    .kpi-label { font-size: 0.76rem; color: var(--ct-fg-muted); font-weight: 600; }
-    .kpi-val { font-family: var(--ct-font-display); font-size: 1.08rem; font-weight: 800; color: var(--ct-fg); margin-top: 2px; }
-    .kpi.main .kpi-val { color: var(--ct-accent-ink); }
+    .kpi.main {
+      grid-column: 1 / -1;
+      background: var(--ct-accent-soft); border-color: var(--ct-accent-border);
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--ct-fg-muted); font-weight: 600; }
+    .kpi-val { font-family: var(--ct-font-display); font-size: 1.04rem; font-weight: 700; color: var(--ct-fg); margin-top: 2px; }
+    .kpi.main .kpi-val { font-size: 1.48rem; font-weight: 800; color: var(--ct-accent-ink); }
 
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn-row .btn-primary { flex: 1; }
@@ -248,7 +252,7 @@
       <section class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <h2 style="margin:0">Comparador da casa</h2>
-          <button type="button" class="btn-danger" id="btnClearHouse" style="min-height:44px">Limpar</button>
+          <button type="button" class="btn-danger" id="btnClearHouse" style="min-height:44px;display:none">Limpar</button>
         </div>
         <div class="house-total">
           <span>Total estimado / mês</span>
@@ -332,10 +336,12 @@
 
     function renderHouse() {
       const box = document.getElementById("houseList");
+      const clearBtn = document.getElementById("btnClearHouse");
       const total = house.reduce((s, it) => s + it.month, 0);
       document.getElementById("houseTotalVal").textContent = brl(total);
+      clearBtn.style.display = house.length ? "inline-flex" : "none";
       if (!house.length) {
-        box.innerHTML = `<div style="font-size:0.9rem;color:var(--ct-fg-muted)">Adicione aparelhos para comparar qual pesa mais na conta de luz.</div>`;
+        box.innerHTML = `<div style="font-size:0.9rem;color:var(--ct-fg-muted)">Nenhum aparelho na lista ainda. Clique em <strong>Adicionar à lista da casa</strong> para comparar o peso de cada item.</div>`;
         return;
       }
       box.innerHTML = house.map((it, idx) => {
