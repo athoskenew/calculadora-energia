@@ -310,7 +310,12 @@
       justify-content: space-between;
       gap: 10px;
     }
-    footer a { color: #6ee7b7; text-decoration: none; }
+    footer a { color: #6ee7b7; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .guides { margin-top: 18px; }
+    .guides-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .guide-link { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 12px 14px; border-radius: 12px; background: var(--card-soft); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: border-color 0.15s; }
+    .guide-link:hover { border-color: var(--accent); }
+    .guide-link span { font-size: 0.84rem; color: var(--muted); }
     .toast {
       position: fixed;
       bottom: 20px;
@@ -439,6 +444,24 @@
         <summary>Quanto gasta um ventilador ligado a noite toda?</summary>
         <p>Um ventilador de 60 W ligado 8 horas por noite durante 30 dias consome apenas 14,4 kWh/mês (~R$ 12,24 a R$ 0,85/kWh) — bem menos que um ar-condicionado.</p>
       </details>
+    </section>
+
+    <section class="card guides" aria-label="Guias rápidos de consumo por aparelho">
+      <h2>Guias práticos de consumo por aparelho</h2>
+      <div class="guides-grid">
+        <a class="guide-link" href="/quanto-gasta-ar-condicionado.html">
+          <strong>Quanto gasta um ar-condicionado?</strong>
+          <span>Split 9.000, 12.000 BTU e Inverter por hora e por mês</span>
+        </a>
+        <a class="guide-link" href="/quanto-gasta-chuveiro-eletrico.html">
+          <strong>Quanto gasta um chuveiro elétrico?</strong>
+          <span>5.500 W vs 7.500 W por banho, semana e mês</span>
+        </a>
+        <a class="guide-link" href="/quanto-gasta-geladeira.html">
+          <strong>Quanto gasta uma geladeira?</strong>
+          <span>Frost Free vs Inverter ligadas 24h por dia</span>
+        </a>
+      </div>
     </section>
 
     <footer>
