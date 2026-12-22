@@ -1,19 +1,29 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-kit="energia">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Calculadora de Consumo de Energia Elétrica (kWh e R$) — Grátis 2026</title>
   <meta name="description" content="Calcule quanto cada eletrodoméstico gasta na conta de luz em kWh e reais por dia, mês e ano com bandeira tarifária ANEEL. Ar-condicionado, chuveiro, geladeira e mais.">
-  <link rel="canonical" href="https://energia.191-252-92-53.sslip.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Calculadora de Consumo de Energia Elétrica (kWh e R$) — Grátis">
   <meta property="og:description" content="Descubra em segundos quanto cada aparelho pesa na sua conta de luz com bandeiras ANEEL e comparador da casa.">
   <meta property="og:url" content="https://energia.191-252-92-53.sslip.io/">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#F5F6F8">
-  <script>(function(){var m;try{m=localStorage.getItem('ct-theme')}catch(e){}if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.ctTheme=m;var t=document.querySelector('meta[name="theme-color"]');if(t)t.content=m==='dark'?'#1E1F22':'#F5F6F8'})()</script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
+  <link rel="canonical" href="https://energia.191-252-92-53.sslip.io/">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <link rel="stylesheet" href="/app.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
+  <script src="/visual.js?v=2.0.0" defer></script>
+  <script src="/app.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,450 +54,48 @@
     ]
   }
   </script>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--ct-bg); color: var(--ct-fg);
-      font-family: var(--ct-font); line-height: 1.5;
-      -webkit-font-smoothing: antialiased; overflow-x: hidden;
-    }
-    a { color: var(--ct-accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Compact Cetrel Header (<= 56px) */
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--ct-surface);
-      border-bottom: 1px solid var(--ct-border);
-      padding: 6px 12px;
-    }
-    .topbar-inner {
-      max-width: 960px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      min-height: 44px;
-    }
-    .brand h1 {
-      font-family: var(--ct-font-serif); font-size: 1.12rem; margin: 0;
-      color: var(--ct-fg); white-space: nowrap;
-    }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
-
-    button {
-      min-height: 44px; padding: 0 14px;
-      border-radius: var(--ct-radius-icon);
-      border: 1px solid var(--ct-border);
-      background: var(--ct-surface); color: var(--ct-fg);
-      font-family: var(--ct-font); font-size: 0.9rem; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background var(--ct-motion);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      button:hover { background: var(--ct-overlay-hover); }
-      .btn-primary:hover { filter: brightness(1.06); background: var(--ct-accent); }
-    }
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: none; box-shadow: var(--ct-focus); border-color: var(--ct-accent);
-    }
-    .btn-primary { background: var(--ct-accent); border-color: var(--ct-accent); color: var(--ct-on-accent); }
-    .btn-soft { background: var(--ct-accent-soft); border-color: var(--ct-accent-border); color: var(--ct-accent-ink); }
-    .btn-danger { background: var(--ct-danger-bg); border-color: var(--ct-danger-border); color: var(--ct-danger-fg); }
-    .btn-icon { width: 44px; padding: 0; }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 12px 12px 28px; }
-    .layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 820px) { .layout { grid-template-columns: 1.1fr 0.9fr; align-items: start; } }
-
-    .card {
-      background: var(--ct-surface);
-      border: 1px solid var(--ct-border);
-      border-radius: var(--ct-radius);
-      padding: 16px;
-    }
-    .card h2 { margin: 0 0 12px; font-family: var(--ct-font-display); font-size: 1.02rem; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field { margin-bottom: 10px; }
-    label { display: block; font-size: 0.82rem; color: var(--ct-fg-muted); margin-bottom: 4px; font-weight: 600; }
-    input, select {
-      width: 100%; min-height: 44px; padding: 9px 12px;
-      border-radius: var(--ct-radius-icon);
-      border: 1px solid var(--ct-border-strong);
-      background: var(--ct-surface-2); color: var(--ct-fg);
-      font-size: 16px; font-family: var(--ct-font);
-    }
-
-    /* Highlighted Result Strip inside the fold (monthly dominant) */
-    .result-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      margin: 12px 0;
-    }
-    .kpi {
-      background: var(--ct-surface-2); border: 1px solid var(--ct-border);
-      border-radius: 10px; padding: 10px 12px; text-align: center;
-    }
-    .kpi.main {
-      grid-column: 1 / -1;
-      background: var(--ct-accent-soft); border-color: var(--ct-accent-border);
-      padding: 12px 14px;
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--ct-fg-muted); font-weight: 600; }
-    .kpi-val { font-family: var(--ct-font-display); font-size: 1.04rem; font-weight: 700; color: var(--ct-fg); margin-top: 2px; }
-    .kpi.main .kpi-val { font-size: 1.48rem; font-weight: 800; color: var(--ct-accent-ink); }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn-row .btn-primary { flex: 1; }
-
-    /* House comparator list */
-    .house-total {
-      display: flex; align-items: baseline; justify-content: space-between;
-      padding: 10px 12px; border-radius: 10px;
-      background: var(--ct-sun-soft); border: 1px solid var(--ct-sun-border);
-      color: var(--ct-sun-ink); margin-bottom: 12px;
-    }
-    .house-total strong { font-family: var(--ct-font-display); font-size: 1.18rem; }
-    .house-item {
-      border-bottom: 1px solid var(--ct-border-soft); padding: 10px 0;
-    }
-    .house-item:last-child { border-bottom: 0; }
-    .house-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .house-name { font-weight: 600; font-size: 0.92rem; }
-    .house-meta { font-size: 0.8rem; color: var(--ct-fg-muted); }
-    .bar-bg { height: 6px; background: var(--ct-track); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-    .bar-fill { height: 100%; background: var(--ct-accent); }
-
-    /* Guides section */
-    .guides { margin-top: 16px; }
-    .guides h2 { font-family: var(--ct-font-display); font-size: 1.02rem; margin: 0 0 10px; }
-    .guide-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    @media (min-width: 640px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
-    .guide-link {
-      display: flex; align-items: center; min-height: 44px;
-      padding: 12px 14px; border-radius: var(--ct-radius);
-      background: var(--ct-surface); border: 1px solid var(--ct-border);
-      font-weight: 600; font-size: 0.92rem; color: var(--ct-fg);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .guide-link:hover { border-color: var(--ct-accent); text-decoration: none; }
-    }
-
-    footer {
-      margin-top: 24px; border-top: 1px solid var(--ct-border);
-      padding: 16px 12px 24px; text-align: center;
-      color: var(--ct-fg-muted); font-size: 0.86rem;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
-    .footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
-
-    .toast {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      background: var(--ct-toast-bg); color: var(--ct-toast-fg);
-      padding: 10px 16px; border-radius: var(--ct-radius-icon);
-      font-size: 0.88rem; font-weight: 600; box-shadow: var(--ct-shadow-float);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
-    }
-    .toast.show { opacity: 1; }
-  
-/* Kit Claro — módulo discreto de navegação cruzada no rodapé */
-.kc-more {
-  max-width: 960px;
-  margin: 0 auto 14px;
-  padding: 14px 16px;
-  border: 1px solid var(--ct-border, #E2E8F0);
-  border-radius: 12px;
-  background: var(--ct-surface-2, #F8FAFC);
-  text-align: left;
-}
-.kc-more__title {
-  margin: 0 0 2px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ct-fg, #0F172A);
-}
-.kc-more__lead {
-  margin: 0 0 8px;
-  font-size: 0.84rem;
-  color: var(--ct-fg-muted, #475569);
-}
-.kc-more__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.kc-more__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--ct-border, #E2E8F0);
-  background: var(--ct-surface, #FFFFFF);
-  color: var(--ct-accent-ink, #1C3A63);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.kc-more__links a:hover {
-  border-color: var(--ct-accent, #34609C);
-  background: var(--ct-accent-soft, #EAF1F8);
-}
-.kc-more__links a.kc-more__all {
-  background: transparent;
-  border-color: var(--ct-accent-border, #C5D6E8);
-  color: var(--ct-accent, #34609C);
-}
-.kc-footer-wrap {
-  max-width: 960px;
-  margin: 24px auto 32px;
-  padding: 0 16px;
-}
-@media print {
-  .kc-more, .kc-footer-wrap { display: none !important; }
-}
-
-  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand"><h1>Calculadora de Energia</h1></div>
-      <div class="top-actions">
-        <button type="button" class="btn-soft" id="btnShare">Compartilhar</button>
-        <button type="button" class="btn-icon" id="btnTheme" aria-label="Alternar tema claro ou escuro">◐</button>
-      </div>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span><span>Calculadora de Energia</span></a>
+  <nav aria-label="Principal"><a href="#guias">Guias</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<div class="intro"><h1>Calculadora de Energia: quanto cada aparelho gasta</h1><p>Escolha um aparelho, ajuste o uso e veja quanto ele pesa na conta de luz.</p></div>
+<div class="bench"><section class="split" aria-label="Simular aparelho">
+  <div class="form">
+    <ct-select id="presetSel" label="Aparelho"></ct-select>
+    <div class="row2">
+      <ct-field id="fWatts" label="Potência" inputmode="decimal" autocomplete="off" value="1100" suffix="W"></ct-field>
+      <ct-field id="fHours" label="Uso por dia" inputmode="decimal" autocomplete="off" value="8" suffix="horas"></ct-field>
+      <ct-field id="fDays" label="Uso por mês" inputmode="decimal" autocomplete="off" value="30" suffix="dias"></ct-field>
+      <ct-field id="fTariff" label="Tarifa por kWh" inputmode="decimal" autocomplete="off" value="0,92" prefix="R$"></ct-field>
     </div>
-  </header>
-
-  <main class="container">
-    <div class="layout">
-      <!-- Main Calculator (visible immediately above the fold) -->
-      <section class="card">
-        <h2>Simular aparelho</h2>
-        <div class="field">
-          <label for="presetSel">Escolher aparelho pronto (16 modelos)</label>
-          <select id="presetSel"></select>
-        </div>
-        <div class="grid-2">
-          <div class="field">
-            <label for="fWatts">Potência (Watts)</label>
-            <input id="fWatts" type="number" min="1" step="1" value="1100">
-          </div>
-          <div class="field">
-            <label for="fHours">Horas por dia</label>
-            <input id="fHours" type="number" min="0.1" max="24" step="0.1" value="8">
-          </div>
-          <div class="field">
-            <label for="fDays">Dias por mês</label>
-            <input id="fDays" type="number" min="1" max="31" step="1" value="30">
-          </div>
-          <div class="field">
-            <label for="fTariff">Tarifa (R$/kWh)</label>
-            <input id="fTariff" type="number" min="0.1" step="0.01" value="0.92">
-          </div>
-        </div>
-        <div class="field">
-          <label for="fFlag">Bandeira tarifária ANEEL</label>
-          <select id="fFlag">
-            <option value="0">Verde (sem acréscimo)</option>
-            <option value="0.01885">Amarela (+R$ 1,88 / 100 kWh)</option>
-            <option value="0.04463">Vermelha 1 (+R$ 4,46 / 100 kWh)</option>
-            <option value="0.07877">Vermelha 2 (+R$ 7,88 / 100 kWh)</option>
-          </select>
-        </div>
-
-        <div class="result-grid" aria-live="polite">
-          <div class="kpi main"><div class="kpi-label">Por mês</div><div class="kpi-val" id="resMonth">R$ 0,00</div></div>
-          <div class="kpi"><div class="kpi-label">Consumo</div><div class="kpi-val" id="resKwh">0 kWh</div></div>
-          <div class="kpi"><div class="kpi-label">Por ano</div><div class="kpi-val" id="resYear">R$ 0,00</div></div>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-primary" id="btnAddHouse">+ Adicionar à lista da casa</button>
-        </div>
-      </section>
-
-      <!-- House Comparator -->
-      <section class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-          <h2 style="margin:0">Comparador da casa</h2>
-          <button type="button" class="btn-danger" id="btnClearHouse" style="min-height:44px;display:none">Limpar</button>
-        </div>
-        <div class="house-total">
-          <span>Total estimado / mês</span>
-          <strong id="houseTotalVal">R$ 0,00</strong>
-        </div>
-        <div id="houseList">
-          <div style="font-size:0.9rem;color:var(--ct-fg-muted)">Adicione aparelhos para comparar qual pesa mais na conta de luz.</div>
-        </div>
-      </section>
+    <ct-select id="fFlag" label="Bandeira tarifária ANEEL" value="0">
+      <option value="0">Verde (sem acréscimo)</option>
+      <option value="0.01885">Amarela (+R$ 1,88 / 100 kWh)</option>
+      <option value="0.04463">Vermelha 1 (+R$ 4,46 / 100 kWh)</option>
+      <option value="0.07877">Vermelha 2 (+R$ 7,88 / 100 kWh)</option>
+    </ct-select>
+  </div>
+  <div class="out" data-peek>
+    <div class="fig" id="fig" aria-hidden="true"></div>
+    <div aria-live="polite"><div class="ans-label">Custo por mês</div><span class="ans" id="resMonth" data-peek-value="Por mês">R$ 0,00</span></div>
+    <div class="nums">
+      <div><span>Consumo no mês</span><span class="v" id="resKwh">0 kWh</span></div>
+      <div><span>Custo por ano</span><span class="v" id="resYear">R$ 0,00</span></div>
     </div>
-
-    <section class="guides">
-      <h2>Guias práticos de consumo por aparelho</h2>
-      <div class="guide-grid">
-        <a class="guide-link" href="/quanto-gasta-ar-condicionado.html">Quanto gasta um ar-condicionado por mês?</a>
-        <a class="guide-link" href="/quanto-gasta-chuveiro-eletrico.html">Quanto gasta um chuveiro elétrico por banho?</a>
-        <a class="guide-link" href="/quanto-gasta-geladeira.html">Quanto gasta uma geladeira ligada 24h?</a>
-        <a class="guide-link" href="/quanto-gasta-air-fryer-por-mes.html">Quanto gasta uma air fryer por mês?</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://combustivel.191-252-92-53.sslip.io/">Combustível Claro</a>
-        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
-        <a href="https://metragem.191-252-92-53.sslip.io/">Metragem Clara</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-    <div>Cálculo estimativo baseado em potência nominal (W) e bandeiras ANEEL.</div>
-    <div class="footer-links">
-<a href="https://somdechuva.com/" target="_blank" rel="noopener">Som de Chuva</a>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const PRESETS = [
-      { name: "Ar-condicionado Inverter 12.000 BTU", w: 850, h: 8, d: 30 },
-      { name: "Ar-condicionado Convencional 12.000 BTU", w: 1350, h: 8, d: 30 },
-      { name: "Chuveiro elétrico (5.500 W)", w: 5500, h: 0.5, d: 30 },
-      { name: "Chuveiro elétrico turbo (7.500 W)", w: 7500, h: 0.5, d: 30 },
-      { name: "Geladeira Frost Free (média ciclo)", w: 75, h: 24, d: 30 },
-      { name: "Air Fryer (1.500 W)", w: 1500, h: 0.5, d: 25 },
-      { name: "PC Gamer + Monitor (450 W)", w: 450, h: 5, d: 30 },
-      { name: "Notebook carregando (65 W)", w: 65, h: 8, d: 22 },
-      { name: "TV LED 55 polegadas (120 W)", w: 120, h: 5, d: 30 },
-      { name: "Ventilador de mesa (60 W)", w: 60, h: 8, d: 30 },
-      { name: "Micro-ondas (1.200 W)", w: 1200, h: 0.3, d: 30 },
-      { name: "Máquina de lavar roupas (500 W)", w: 500, h: 1.5, d: 12 },
-      { name: "Ferro de passar roupas (1.200 W)", w: 1200, h: 0.5, d: 8 },
-      { name: "Secador de cabelo (2.000 W)", w: 2000, h: 0.3, d: 20 },
-      { name: "Roteador Wi-Fi (12 W)", w: 12, h: 24, d: 30 },
-      { name: "Lâmpada LED 9 W", w: 9, h: 6, d: 30 }
-    ];
-
-    let house = [];
-    const sel = document.getElementById("presetSel");
-    PRESETS.forEach((p, i) => {
-      const opt = document.createElement("option");
-      opt.value = i; opt.textContent = `${p.name} (${p.w} W)`;
-      sel.appendChild(opt);
-    });
-
-    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-    function brl(v) { return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.add("show");
-      clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function calcCurrent() {
-      const w = Math.max(0, Number(document.getElementById("fWatts").value) || 0);
-      const h = Math.max(0, Number(document.getElementById("fHours").value) || 0);
-      const d = Math.max(0, Number(document.getElementById("fDays").value) || 0);
-      const tariff = Math.max(0, Number(document.getElementById("fTariff").value) || 0);
-      const flag = Number(document.getElementById("fFlag").value) || 0;
-      const kwh = (w * h * d) / 1000;
-      const month = kwh * (tariff + flag);
-      document.getElementById("resMonth").textContent = brl(month);
-      document.getElementById("resKwh").textContent = `${kwh.toFixed(1).replace(".", ",")} kWh`;
-      document.getElementById("resYear").textContent = brl(month * 12);
-      return { w, h, d, kwh, month };
-    }
-
-    function renderHouse() {
-      const box = document.getElementById("houseList");
-      const clearBtn = document.getElementById("btnClearHouse");
-      const total = house.reduce((s, it) => s + it.month, 0);
-      document.getElementById("houseTotalVal").textContent = brl(total);
-      clearBtn.style.display = house.length ? "inline-flex" : "none";
-      if (!house.length) {
-        box.innerHTML = `<div style="font-size:0.9rem;color:var(--ct-fg-muted)">Nenhum aparelho na lista ainda. Clique em <strong>Adicionar à lista da casa</strong> para comparar o peso de cada item.</div>`;
-        return;
-      }
-      box.innerHTML = house.map((it, idx) => {
-        const pct = total > 0 ? Math.round((it.month / total) * 100) : 0;
-        return `
-          <div class="house-item">
-            <div class="house-row">
-              <div>
-                <div class="house-name">${esc(it.name)}</div>
-                <div class="house-meta">${it.kwh.toFixed(1).replace(".", ",")} kWh/mês · ${pct}% da lista</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px">
-                <strong>${brl(it.month)}</strong>
-                <button type="button" class="btn-icon" data-del="${idx}" aria-label="Remover ${esc(it.name)}">✕</button>
-              </div>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    sel.addEventListener("change", () => {
-      const p = PRESETS[Number(sel.value)];
-      if (!p) return;
-      document.getElementById("fWatts").value = p.w;
-      document.getElementById("fHours").value = p.h;
-      document.getElementById("fDays").value = p.d;
-      calcCurrent();
-    });
-
-    ["fWatts","fHours","fDays","fTariff","fFlag"].forEach(id => {
-      document.getElementById(id).addEventListener("input", calcCurrent);
-    });
-
-    document.getElementById("btnAddHouse").addEventListener("click", () => {
-      const cur = calcCurrent();
-      const p = PRESETS[Number(sel.value)];
-      house.push({ name: p ? p.name : `Aparelho (${cur.w} W)`, kwh: cur.kwh, month: cur.month });
-      renderHouse();
-      showToast("Adicionado ao comparador da casa.");
-    });
-
-    document.getElementById("houseList").addEventListener("click", e => {
-      const i = e.target.dataset.del;
-      if (i !== undefined) { house.splice(Number(i), 1); renderHouse(); }
-    });
-    document.getElementById("btnClearHouse").addEventListener("click", () => { house = []; renderHouse(); });
-
-    document.getElementById("btnShare").addEventListener("click", async () => {
-      const u = new URL(location.href);
-      u.searchParams.set("w", document.getElementById("fWatts").value);
-      u.searchParams.set("h", document.getElementById("fHours").value);
-      u.searchParams.set("d", document.getElementById("fDays").value);
-      u.searchParams.set("t", document.getElementById("fTariff").value);
-      try { await navigator.clipboard.writeText(u.toString()); showToast("Link da simulação copiado!"); }
-      catch (e) { showToast("Copie o endereço da barra do navegador."); }
-    });
-
-    document.getElementById("btnTheme").addEventListener("click", () => {
-      const next = document.documentElement.dataset.ctTheme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.ctTheme = next;
-      try { localStorage.setItem("ct-theme", next); } catch (e) {}
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = next === "dark" ? "#1E1F22" : "#F5F6F8";
-      showToast(next === "dark" ? "Tema escuro ativado." : "Tema claro ativado.");
-    });
-
-    // Load URL params if shared
-    const sp = new URLSearchParams(location.search);
-    if (sp.get("w")) document.getElementById("fWatts").value = sp.get("w");
-    if (sp.get("h")) document.getElementById("fHours").value = sp.get("h");
-    if (sp.get("d")) document.getElementById("fDays").value = sp.get("d");
-    if (sp.get("t")) document.getElementById("fTariff").value = sp.get("t");
-    else { sel.value = "0"; sel.dispatchEvent(new Event("change")); }
-    calcCurrent();
-  </script>
+    <div class="actions"><ct-button id="btnAddHouse" variant="primary" raised icon="plus">Adicionar à lista da casa</ct-button><ct-button id="btnShare" variant="outline" icon="share">Copiar link</ct-button></div>
+  </div>
+</section></div>
+<section class="sec" id="casa" aria-labelledby="casa-t">
+  <div class="sec-head"><h2 id="casa-t">Comparador da casa</h2><ct-button id="btnClearHouse" variant="ghost" size="sm" icon="trash" hidden>Limpar lista</ct-button></div>
+  <div class="house"><div class="house-total"><span>Total estimado por mês</span><strong id="houseTotalVal">R$ 0,00</strong></div>
+  <div id="houseList"></div></div>
+</section>
+<section class="sec no-print" id="guias" aria-labelledby="guias-t"><h2 id="guias-t">Guias práticos de consumo por aparelho</h2><div class="guides"><a href="/quanto-gasta-ar-condicionado.html"><strong>Quanto gasta um ar-condicionado por mês?</strong></a><a href="/quanto-gasta-chuveiro-eletrico.html"><strong>Quanto gasta um chuveiro elétrico por banho?</strong></a><a href="/quanto-gasta-geladeira.html"><strong>Quanto gasta uma geladeira ligada 24h?</strong></a><a href="/quanto-gasta-air-fryer-por-mes.html"><strong>Quanto gasta uma air fryer por mês?</strong></a></div></section>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://combustivel.191-252-92-53.sslip.io/"><span class="mark" data-kit="combustivel" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/></svg></span>Combustível Claro</a><a href="https://porcento.191-252-92-53.sslip.io/"><span class="mark" data-kit="porcento" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Porcento</a><a href="https://metragem.191-252-92-53.sslip.io/"><span class="mark" data-kit="metragem" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM4 12h8M12 4v16"/></svg></span>Metragem Clara</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Cálculo estimativo baseado em potência nominal (W) e bandeiras ANEEL</span><nav aria-label="Links úteis"><a href="https://somdechuva.com/" target="_blank" rel="noopener">Som de Chuva</a></nav></div></div></footer>
 </body>
 </html>

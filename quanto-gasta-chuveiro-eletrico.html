@@ -1,13 +1,26 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" data-kit="energia">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Quanto Gasta um Chuveiro Elétrico por Banho e por Mês? (5.500W vs 7.500W)</title>
   <meta name="description" content="Descubra quanto custa cada banho no chuveiro elétrico de 5.500 W ou 7.500 W no modo inverno e verão, e simule na calculadora gratuita.">
   <meta name="robots" content="index,follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Quanto gasta um chuveiro elétrico por banho e por mês? Tabela kWh e R$">
+  <meta property="og:description" content="Calcule quanto custa um banho de 10 ou 15 minutos no modo verão ou inverno (5500W a 7500W) e veja como economizar na conta de luz.">
+  <meta property="og:url" content="https://energia.191-252-92-53.sslip.io/quanto-gasta-chuveiro-eletrico.html">
   <link rel="canonical" href="https://energia.191-252-92-53.sslip.io/quanto-gasta-chuveiro-eletrico.html">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2B2D30">
+  <meta name="generator" content="Kit Claro 2.0.0">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(){var d=document.documentElement,m;try{m=localStorage.getItem('ct-theme')||localStorage.getItem('porcento-theme')||localStorage.getItem('recibo-theme')}catch(e){}if(m!=='light'&&m!=='dark'){m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.ctThemeMode='auto'}else d.dataset.ctThemeMode=m;d.dataset.ctTheme=m})()</script>
+  <link rel="stylesheet" href="/cetrel/tokens.css?v=2.0.0">
+  <link rel="stylesheet" href="/kit.css?v=2.0.0">
+  <script src="/cetrel/cetrel.js?v=2.0.0" defer></script>
+  <script src="/kit.js?v=2.0.0" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,129 +45,40 @@
     ]
   }
   </script>
-  <script>(function(){var m;try{m=localStorage.getItem('ct-theme')}catch(e){}if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.ctTheme=m})()</script>
-  <link rel="stylesheet" href="/cetrel/tokens.css">
-  <style>
-    :root { --bg:#0b1220; --card:#121c30; --border:rgba(148,163,184,0.2); --text:#f1f5f9; --muted:#94a3b8; --accent:#10b981; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    .wrap { max-width:820px; margin:0 auto; padding:24px 16px 48px; }
-    .back { display:inline-flex; align-items:center; min-height:44px; color:#6ee7b7; text-decoration:none; font-weight:600; margin-bottom:8px; }
-    h1 { margin:0 0 10px; font-size:clamp(1.5rem,4.5vw,2.1rem); line-height:1.2; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-top:16px; }
-    table { width:100%; border-collapse:collapse; margin-top:10px; font-size:0.93rem; }
-    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); }
-    th { color:#a7f3d0; }
-    .cta { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:12px; background:var(--accent); color:#03211a; font-weight:700; text-decoration:none; margin-top:14px; }
-    .muted { color:var(--muted); font-size:0.9rem; }
-  .tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}table{width:100%;min-width:0}
-body{background:var(--ct-bg)!important;color:var(--ct-fg)!important;font-family:var(--ct-font)!important}main,article,.card,.box{background:var(--ct-surface)!important;color:var(--ct-fg)!important;border-color:var(--ct-border)!important}h1,h2,h3{color:var(--ct-fg)!important}p,li,td{color:var(--ct-fg-body)!important}th{background:var(--ct-surface-2)!important;color:var(--ct-fg)!important;border-color:var(--ct-border)!important}td{border-color:var(--ct-border)!important}a.cta,.btn{background:var(--ct-accent)!important;color:var(--ct-on-accent)!important}
-  
-/* Kit Claro — módulo discreto de navegação cruzada no rodapé */
-.kc-more {
-  max-width: 960px;
-  margin: 0 auto 14px;
-  padding: 14px 16px;
-  border: 1px solid var(--ct-border, #E2E8F0);
-  border-radius: 12px;
-  background: var(--ct-surface-2, #F8FAFC);
-  text-align: left;
-}
-.kc-more__title {
-  margin: 0 0 2px;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--ct-fg, #0F172A);
-}
-.kc-more__lead {
-  margin: 0 0 8px;
-  font-size: 0.84rem;
-  color: var(--ct-fg-muted, #475569);
-}
-.kc-more__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-.kc-more__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--ct-border, #E2E8F0);
-  background: var(--ct-surface, #FFFFFF);
-  color: var(--ct-accent-ink, #1C3A63);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.kc-more__links a:hover {
-  border-color: var(--ct-accent, #34609C);
-  background: var(--ct-accent-soft, #EAF1F8);
-}
-.kc-more__links a.kc-more__all {
-  background: transparent;
-  border-color: var(--ct-accent-border, #C5D6E8);
-  color: var(--ct-accent, #34609C);
-}
-.kc-footer-wrap {
-  max-width: 960px;
-  margin: 24px auto 32px;
-  padding: 0 16px;
-}
-@media print {
-  .kc-more, .kc-footer-wrap { display: none !important; }
-}
-
-  </style>
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Quanto gasta um chuveiro elétrico por banho e por mês? Tabela kWh e R$">
-  <meta property="og:description" content="Calcule quanto custa um banho de 10 ou 15 minutos no modo verão ou inverno (5500W a 7500W) e veja como economizar na conta de luz.">
-  <meta property="og:url" content="https://energia.191-252-92-53.sslip.io/quanto-gasta-chuveiro-eletrico.html">
 </head>
 <body>
-  <main class="wrap">
-    <a class="back" href="/">← Voltar para a Calculadora de Energia</a>
-    <h1>Quanto gasta um chuveiro elétrico por banho e por mês?</h1>
-    <p class="muted">Simulação transparente para 1 pessoa (1 banho/dia, 30 dias, tarifa de R$ 0,85/kWh). Multiplique pelo número de moradores da casa.</p>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top no-print"><div class="wrap">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span><span>Calculadora de Energia</span></a>
+  <nav aria-label="Principal"><a href="/">Calculadora</a><ct-theme-toggle></ct-theme-toggle></nav>
+</div></header>
+<main id="conteudo" class="wrap">
+<nav class="crumb" aria-label="Caminho"><a href="/">Calculadora de Energia</a><span aria-hidden="true">/</span><a href="/#guias">Guias</a></nav>
+<div class="read"><article class="art">
+<h1>Quanto gasta um chuveiro elétrico por banho e por mês?</h1>
+<p class="small">Simulação transparente para 1 pessoa (1 banho/dia, 30 dias, tarifa de R$ 0,85/kWh). Multiplique pelo número de moradores da casa.</p>
 
-    <section class="card">
-      <h2>Comparativo por potência e tempo de banho</h2>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Chuveiro / Tempo</th><th>kWh / banho</th><th>kWh / mês</th><th>Estimativa / mês</th></tr></thead>
-        <tbody>
-          <tr><td>5.500 W · 10 min/dia</td><td>0,92 kWh</td><td>27,5 kWh</td><td>R$ 23,38</td></tr>
-          <tr><td>5.500 W · 15 min/dia</td><td>1,38 kWh</td><td>41,3 kWh</td><td>R$ 35,06</td></tr>
-          <tr><td>7.500 W · 10 min/dia</td><td>1,25 kWh</td><td>37,5 kWh</td><td>R$ 31,88</td></tr>
-          <tr><td>7.500 W · 15 min/dia</td><td>1,88 kWh</td><td>56,3 kWh</td><td>R$ 47,81</td></tr>
-        </tbody>
-      </table></div>
-      <a class="cta" href="/?n=Chuveiro+eletrico+5.500W&w=5500&h=0.5&d=30&t=0.85&b=0">Calcular para sua família agora →</a>
-    </section>
+<h2 id="comparativo-por-potencia-e-tempo-de-banho">Comparativo por potência e tempo de banho</h2>
+<div aria-label="Tabela" class="tw" role="region" tabindex="0"><table>
+<thead><tr><th>Chuveiro / Tempo</th><th>kWh / banho</th><th>kWh / mês</th><th>Estimativa / mês</th></tr></thead>
+<tbody>
+<tr><td>5.500 W · 10 min/dia</td><td>0,92 kWh</td><td>27,5 kWh</td><td>R$ 23,38</td></tr>
+<tr><td>5.500 W · 15 min/dia</td><td>1,38 kWh</td><td>41,3 kWh</td><td>R$ 35,06</td></tr>
+<tr><td>7.500 W · 10 min/dia</td><td>1,25 kWh</td><td>37,5 kWh</td><td>R$ 31,88</td></tr>
+<tr><td>7.500 W · 15 min/dia</td><td>1,88 kWh</td><td>56,3 kWh</td><td>R$ 47,81</td></tr>
+</tbody>
+</table></div>
+<div class="go"><ct-button href="/?n=Chuveiro+eletrico+5.500W&amp;w=5500&amp;h=0.5&amp;d=30&amp;t=0.85&amp;b=0" icon-end="arrow-right" raised="">Calcular para sua família agora</ct-button></div>
 
-    <section class="card">
-      <h2>Como economizar no chuveiro sem passar frio</h2>
-      <ul>
-        <li><strong>Use o modo Verão em dias quentes:</strong> reduz o consumo em cerca de 30% na hora.</li>
-        <li><strong>Feche o registro ao se ensaboar:</strong> cortar 5 minutos de um banho de 15 min economiza 33% do gasto.</li>
-        <li><strong>Mantenha o espalhador limpo:</strong> furos entupidos obrigam a aumentar a temperatura.</li>
-      </ul>
-    </section>
-  </main>
-  <footer class="kc-footer-wrap no-print">
-    <section class="kc-more no-print" aria-label="Mais ferramentas do dia a dia">
-      <h2 class="kc-more__title">Mais ferramentas do dia a dia</h2>
-      <p class="kc-more__lead">Talvez estas também ajudem:</p>
-      <nav class="kc-more__links" aria-label="Ferramentas relacionadas">
-        <a href="https://combustivel.191-252-92-53.sslip.io/">Combustível Claro</a>
-        <a href="https://porcento.191-252-92-53.sslip.io/">Porcento</a>
-        <a href="https://metragem.191-252-92-53.sslip.io/">Metragem Clara</a>
-        <a class="kc-more__all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a>
-      </nav>
-    </section>
-  </footer>
+
+<h2 id="como-economizar-no-chuveiro-sem-passar-frio">Como economizar no chuveiro sem passar frio</h2>
+<ul>
+<li><strong>Use o modo Verão em dias quentes:</strong> reduz o consumo em cerca de 30% na hora.</li>
+<li><strong>Feche o registro ao se ensaboar:</strong> cortar 5 minutos de um banho de 15 min economiza 33% do gasto.</li>
+<li><strong>Mantenha o espalhador limpo:</strong> furos entupidos obrigam a aumentar a temperatura.</li>
+</ul>
+</article><aside class="toc no-print"><strong>Nesta página</strong><ol><li><a href="#comparativo-por-potencia-e-tempo-de-banho">Comparativo por potência e tempo de banho</a></li><li><a href="#como-economizar-no-chuveiro-sem-passar-frio">Como economizar no chuveiro sem passar frio</a></li></ol><ct-button href="/" variant="soft" size="sm">Abrir a calculadora</ct-button></aside></div>
+</main>
+<footer class="bottom no-print"><div class="wrap"><section aria-label="Mais ferramentas do dia a dia"><h2>Mais ferramentas do dia a dia</h2><nav class="more" aria-label="Ferramentas relacionadas"><a href="https://combustivel.191-252-92-53.sslip.io/"><span class="mark" data-kit="combustivel" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/></svg></span>Combustível Claro</a><a href="https://porcento.191-252-92-53.sslip.io/"><span class="mark" data-kit="porcento" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Porcento</a><a href="https://metragem.191-252-92-53.sslip.io/"><span class="mark" data-kit="metragem" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 4h16v16H4zM4 12h8M12 4v16"/></svg></span>Metragem Clara</a><a class="all" href="https://kitclaro.191-252-92-53.sslip.io/">Ver todas as ferramentas</a></nav></section><div class="fine"><span>Calculadora de Energia</span></div></div></footer>
 </body>
 </html>
